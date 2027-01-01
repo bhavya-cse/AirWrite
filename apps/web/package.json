@@ -17,7 +17,8 @@
     "@fontsource-variable/newsreader": "^5.2.10",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.27.0",
