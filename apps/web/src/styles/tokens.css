@@ -1,0 +1,105 @@
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+/*
+ * AirWrite Design Tokens
+ * Strictly enforced editorial drafting palette — zero blue/purple/violet/indigo/cyan/neon.
+ */
+@theme {
+  /* Reset default Tailwind color palette so forbidden hues cannot be used accidentally */
+  --color-*: initial;
+
+  --color-canvas: #f7f7f2;
+  --color-surface: #ffffff;
+  --color-ink: #202522;
+  --color-primary: #244b3b;
+  --color-primary-hover: #1b3a2d;
+  --color-secondary: #a7b9a5;
+  --color-highlight: #c3c99b;
+  --color-border: #e8e9e2;
+  --color-border-strong: #d2d4c9;
+  --color-muted: #777d76;
+  --color-muted-text: #666c65;
+  --color-error: #9a3b2e;
+  --color-error-surface: #f9efed;
+  --color-error-border: #e4c1bb;
+  --color-sage-tint: #edf0ea;
+  --color-highlight-tint: #f2f3e6;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Typography — self-hosted variable fonts */
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Restrained radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+
+  /* Minimal editorial shadow */
+  --shadow-subtle: 0 1px 2px 0 rgb(32 37 34 / 0.04);
+}
+
+:root {
+  color-scheme: light;
+  --aw-bg: #f7f7f2;
+  --aw-surface: #ffffff;
+  --aw-text: #202522;
+  --aw-primary: #244b3b;
+  --aw-primary-hover: #1b3a2d;
+  --aw-secondary: #a7b9a5;
+  --aw-highlight: #c3c99b;
+  --aw-border: #e8e9e2;
+  --aw-border-strong: #d2d4c9;
+  --aw-muted: #777d76;
+  --aw-muted-text: #666c65;
+  --aw-error: #9a3b2e;
+}
+
+@layer base {
+  html {
+    background-color: var(--aw-bg);
+    color: var(--aw-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--aw-bg);
+    color: var(--aw-text);
+  }
+
+  a {
+    color: var(--aw-primary);
+    text-underline-offset: 0.2em;
+  }
+
+  ::selection {
+    background-color: #c3c99b;
+    color: #202522;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--aw-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "airwrite",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AirWrite — Your hands are the interface.",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @airwrite/web run dev",
+    "lint:web": "npm --workspace @airwrite/web run lint",
+    "typecheck:web": "npm --workspace @airwrite/web run typecheck",
+    "test:web": "npm --workspace @airwrite/web run test",
+    "build:web": "npm --workspace @airwrite/web run build",
+    "dev": "npm run dev:web",
+    "lint": "npm run lint:web",
+    "typecheck": "npm run typecheck:web",
+    "test": "npm run test:web",
+    "build": "npm run build:web"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
