@@ -41,7 +41,7 @@ export function ModulePreviewPage({
         <div
           className={
             isDarkPreview
-              ? 'drafting-lines-dark flex h-40 items-center justify-center rounded-xl border border-primary-deep bg-primary-deep p-5 lg:col-span-5'
+              ? 'drafting-lines-dark flex h-40 items-center justify-center rounded-xl border border-secondary/20 bg-primary-deep p-5 lg:col-span-5'
               : 'drafting-grid flex h-40 items-center justify-center rounded-xl border border-border bg-canvas p-5 lg:col-span-5'
           }
         >
@@ -81,7 +81,7 @@ export function ModulePreviewPage({
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <Link
           to="/app"
-          className="aw-btn group inline-flex min-h-10 items-center gap-2 rounded-full border border-primary bg-primary px-5 text-sm font-medium text-surface no-underline hover:bg-primary-hover"
+          className="aw-btn group inline-flex min-h-10 items-center gap-2 rounded-full border border-primary bg-primary px-5 text-sm font-medium text-on-primary no-underline hover:bg-primary-hover"
         >
           <ArrowLeft
             className="size-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"

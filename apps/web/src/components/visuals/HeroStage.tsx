@@ -41,7 +41,7 @@ export function HeroStage({ className }: { readonly className?: string | undefin
       <div
         aria-hidden="true"
         style={{ '--depth': -5 } as React.CSSProperties}
-        className="aw-parallax-layer absolute inset-x-5 top-11 bottom-3 rounded-2xl border border-secondary/45 bg-highlight/22 sm:inset-x-7"
+        className="aw-parallax-layer absolute inset-x-5 top-11 bottom-3 rounded-2xl border border-secondary/40 bg-highlight/20 sm:inset-x-7"
       />
 
       {/* Main layered Studio window */}
@@ -50,16 +50,16 @@ export function HeroStage({ className }: { readonly className?: string | undefin
         className="aw-parallax-layer relative overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-stage"
       >
         {/* Minimal dark studio chrome with subtle milled top highlight */}
-        <div className="aw-chrome-highlight flex items-center justify-between border-b border-ink-soft bg-ink px-4 py-2.5 text-canvas">
+        <div className="aw-chrome-highlight flex items-center justify-between border-b border-chrome-border bg-chrome px-4 py-2.5 text-stage-fg">
           <div className="flex items-center gap-2">
             <span aria-hidden="true" className="size-2.5 rounded-full bg-secondary/50" />
             <span aria-hidden="true" className="size-2.5 rounded-full bg-highlight/80" />
-            <span aria-hidden="true" className="size-2.5 rounded-full bg-canvas/25" />
-            <span className="ml-2 font-mono text-[11px] tracking-wide text-canvas/85">
+            <span aria-hidden="true" className="size-2.5 rounded-full bg-stage-fg/25" />
+            <span className="ml-2 font-mono text-[11px] tracking-wide text-stage-fg/85">
               studio.canvas
             </span>
           </div>
-          <span className="rounded-full border border-highlight/35 bg-primary px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-highlight">
+          <span className="rounded-full border border-highlight/35 bg-primary-deep px-2.5 py-0.5 font-mono text-[10px] tracking-wider text-highlight">
             ILLUSTRATIVE
           </span>
         </div>
@@ -70,9 +70,9 @@ export function HeroStage({ className }: { readonly className?: string | undefin
           <div
             aria-hidden="true"
             style={{ '--depth': 7 } as React.CSSProperties}
-            className="aw-parallax-layer absolute top-4 left-3 z-10 hidden flex-col gap-2 rounded-lg border border-border-strong/80 bg-surface/95 p-1.5 shadow-float sm:flex"
+            className="aw-parallax-layer absolute top-4 left-3 z-10 hidden flex-col gap-2 rounded-lg border border-border-strong/80 bg-elevated/95 p-1.5 shadow-float sm:flex"
           >
-            <span className="flex size-7 items-center justify-center rounded-md bg-primary text-[10px] font-mono text-surface">
+            <span className="flex size-7 items-center justify-center rounded-md bg-primary text-[10px] font-mono text-on-primary">
               P
             </span>
             <span className="flex size-7 items-center justify-center rounded-md bg-canvas text-[10px] font-mono text-muted-text">
@@ -81,7 +81,7 @@ export function HeroStage({ className }: { readonly className?: string | undefin
             <span className="h-px bg-border" />
             <span className="mx-auto size-3.5 rounded-full bg-primary" />
             <span className="mx-auto size-3.5 rounded-full bg-ink" />
-            <span className="mx-auto size-3.5 rounded-full bg-highlight border border-border-strong" />
+            <span className="mx-auto size-3.5 rounded-full border border-border-strong bg-highlight" />
           </div>
 
           <svg
@@ -98,14 +98,14 @@ export function HeroStage({ className }: { readonly className?: string | undefin
               height="292"
               rx="10"
               fill="none"
-              stroke="#A7B9A5"
+              stroke="var(--aw-svg-mesh)"
               strokeWidth="1.2"
               strokeDasharray="6 6"
             />
             <text
               x="88"
               y="54"
-              fill="#666C65"
+              fill="var(--aw-svg-muted)"
               fontSize="10"
               fontFamily="JetBrains Mono Variable, monospace"
             >
@@ -113,20 +113,20 @@ export function HeroStage({ className }: { readonly className?: string | undefin
             </text>
 
             {/* Baseline rule for writing */}
-            <line x1="100" y1="226" x2="430" y2="226" stroke="#E8E9E2" strokeWidth="1.2" />
+            <line x1="100" y1="226" x2="430" y2="226" stroke="var(--aw-svg-guide)" strokeWidth="1.2" />
 
             {/* Subtle ghost calligraphy guide visible at every frame */}
             <path
               d="M 118 214 C 110 162, 164 134, 174 182 C 178 202, 152 222, 132 214 C 166 206, 176 172, 184 214 C 194 226, 214 196, 224 166 C 228 198, 228 220, 244 218 C 262 214, 268 178, 286 168 C 304 158, 304 190, 294 218 C 314 216, 336 196, 356 176"
               fill="none"
-              stroke="#E8E9E2"
+              stroke="var(--aw-svg-guide)"
               strokeWidth="3.2"
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray="4 6"
             />
 
-            {/* Soft shadow under stroke */}
+            {/* Soft highlight under stroke */}
             <path
               d="M 118 214 C 110 162, 164 134, 174 182 C 178 202, 152 222, 132 214 C 166 206, 176 172, 184 214 C 194 226, 214 196, 224 166 C 228 198, 228 220, 244 218 C 262 214, 268 178, 286 168 C 304 158, 304 190, 294 218 C 314 216, 336 196, 356 176"
               fill="none"
@@ -134,7 +134,7 @@ export function HeroStage({ className }: { readonly className?: string | undefin
               strokeWidth="11"
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity="0.32"
+              opacity="0.28"
               className="aw-draw-loop"
             />
 
@@ -142,7 +142,7 @@ export function HeroStage({ className }: { readonly className?: string | undefin
             <path
               d="M 118 214 C 110 162, 164 134, 174 182 C 178 202, 152 222, 132 214 C 166 206, 176 172, 184 214 C 194 226, 214 196, 224 166 C 228 198, 228 220, 244 218 C 262 214, 268 178, 286 168 C 304 158, 304 190, 294 218 C 314 216, 336 196, 356 176"
               fill="none"
-              stroke="#244B3B"
+              stroke="var(--aw-svg-stroke)"
               strokeWidth="4.2"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -150,15 +150,15 @@ export function HeroStage({ className }: { readonly className?: string | undefin
             />
 
             {/* Dot over the i synchronized to pop as the stroke passes */}
-            <circle cx="225" cy="144" r="3.6" fill="#244B3B" className="aw-idot-pop" />
+            <circle cx="225" cy="144" r="3.6" fill="var(--aw-svg-stroke)" className="aw-idot-pop" />
 
             {/* Stylized 21-landmark hand tracking skeleton */}
-            <g stroke="#A7B9A5" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
+            <g stroke="var(--aw-svg-mesh)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" fill="none">
               <polyline points="424,296 388,242 374,208 356,176" />
               <polyline points="424,296 416,228 420,186 418,144" />
               <polyline points="424,296 442,232 452,190 456,154" />
               <polyline points="424,296 462,244 474,212 480,184" />
-              <polyline points="388,242 416,228 442,232 462,244" stroke="#D2D4C9" strokeWidth="1.5" />
+              <polyline points="388,242 416,228 442,232 462,244" stroke="var(--aw-svg-border)" strokeWidth="1.5" />
             </g>
 
             {/* Animated thumb approaching pinch */}
@@ -166,12 +166,12 @@ export function HeroStage({ className }: { readonly className?: string | undefin
               <polyline
                 points="424,296 392,266 370,226 354,192"
                 fill="none"
-                stroke="#A7B9A5"
+                stroke="var(--aw-svg-mesh)"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="354" cy="192" r="4.5" fill="#C3C99B" stroke="#244B3B" strokeWidth="1.6" />
+              <circle cx="354" cy="192" r="4.5" fill="#C3C99B" stroke="var(--aw-svg-stroke)" strokeWidth="1.6" />
             </g>
 
             {/* Active fingertip anchor & pulsing pinch halo */}
@@ -180,15 +180,15 @@ export function HeroStage({ className }: { readonly className?: string | undefin
               cy="176"
               r="20"
               fill="#C3C99B"
-              fillOpacity="0.45"
-              stroke="#244B3B"
+              fillOpacity="0.4"
+              stroke="var(--aw-svg-stroke)"
               strokeWidth="1.2"
               className="aw-pinch-ring"
             />
-            <circle cx="356" cy="176" r="5.5" fill="#244B3B" />
+            <circle cx="356" cy="176" r="5.5" fill="var(--aw-svg-stroke)" />
 
             {/* Secondary landmark joints */}
-            <g fill="#FFFFFF" stroke="#244B3B" strokeWidth="1.6">
+            <g fill="var(--aw-svg-paper)" stroke="var(--aw-svg-stroke)" strokeWidth="1.6">
               <circle cx="424" cy="296" r="4.5" />
               <circle cx="388" cy="242" r="3.2" />
               <circle cx="374" cy="208" r="3.2" />
@@ -216,7 +216,7 @@ export function HeroStage({ className }: { readonly className?: string | undefin
       <div
         aria-hidden="true"
         style={{ '--depth': 12 } as React.CSSProperties}
-        className="aw-parallax-layer aw-float-slow absolute top-2 right-0 hidden rounded-xl border border-border-strong/90 bg-surface/95 px-3.5 py-2 shadow-float backdrop-blur-xs sm:block lg:-right-4"
+        className="aw-parallax-layer aw-float-slow absolute top-2 right-0 hidden rounded-xl border border-border-strong/90 bg-elevated/95 px-3.5 py-2 shadow-float backdrop-blur-xs sm:block lg:-right-4"
       >
         <div className="flex items-center gap-2">
           <span className="aw-breath size-2 rounded-full bg-primary" />
@@ -228,7 +228,7 @@ export function HeroStage({ className }: { readonly className?: string | undefin
       <div
         aria-hidden="true"
         style={{ '--depth': 9 } as React.CSSProperties}
-        className="aw-parallax-layer aw-float-alt absolute bottom-2 left-0 hidden rounded-xl border border-highlight/30 bg-primary px-3.5 py-2 text-canvas shadow-float sm:block lg:-left-4"
+        className="aw-parallax-layer aw-float-alt aw-forest-stage absolute bottom-2 left-0 hidden rounded-xl border border-highlight/30 px-3.5 py-2 text-stage-fg shadow-float sm:block lg:-left-4"
       >
         <p className="font-mono text-[11px] tracking-wide text-highlight">One Euro · Smooth</p>
       </div>

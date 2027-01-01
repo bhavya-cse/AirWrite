@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, Lock, Menu, X } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { GestureShowcase } from '../components/visuals/GestureShowcase';
 import { HeroStage } from '../components/visuals/HeroStage';
 import { CreateVisual, DetectVisual, GestureVisual } from '../components/visuals/StepVisuals';
@@ -125,10 +126,11 @@ export function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <ThemeToggle />
             <Link
               to="/app"
-              className="aw-btn group hidden min-h-9 items-center gap-1.5 rounded-full border border-primary bg-primary px-4 text-sm font-medium text-surface no-underline hover:bg-primary-hover sm:inline-flex"
+              className="aw-btn group hidden min-h-9 items-center gap-1.5 rounded-full border border-primary bg-primary px-4 text-sm font-medium text-on-primary no-underline hover:bg-primary-hover sm:inline-flex"
             >
               <span>Open Dashboard</span>
               <ArrowRight
@@ -144,7 +146,7 @@ export function LandingPage() {
               }}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
-              className="inline-flex size-10 items-center justify-center rounded-md border border-border bg-surface text-ink hover:bg-sage-tint md:hidden cursor-pointer"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-sage-tint md:hidden cursor-pointer"
             >
               {menuOpen ? (
                 <X className="size-4" aria-hidden="true" />
@@ -183,7 +185,7 @@ export function LandingPage() {
                 onClick={() => {
                   setMenuOpen(false);
                 }}
-                className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-surface no-underline hover:bg-primary-hover"
+                className="mt-2 flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-on-primary no-underline hover:bg-primary-hover"
               >
                 <span>Open Dashboard</span>
                 <ArrowRight className="size-4" aria-hidden="true" />
@@ -225,7 +227,7 @@ export function LandingPage() {
                   onPointerMove={magneticCta.onPointerMove}
                   onPointerLeave={magneticCta.onPointerLeave}
                   href="#how-it-works"
-                  className="aw-magnetic aw-btn group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 text-sm font-medium text-surface no-underline hover:bg-primary-hover hover:shadow-elevated"
+                  className="aw-magnetic aw-btn group inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 text-sm font-medium text-on-primary no-underline hover:bg-primary-hover hover:shadow-elevated"
                 >
                   <span>Explore AirWrite</span>
                   <ArrowRight
@@ -309,7 +311,7 @@ export function LandingPage() {
                       </h3>
                       <p className="text-sm text-muted-text">Fluid vector air writing.</p>
                     </div>
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-surface">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
                       <ArrowUpRight
                         className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -336,7 +338,7 @@ export function LandingPage() {
                       </h3>
                       <p className="text-sm text-muted-text">Ink crops to text.</p>
                     </div>
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-surface">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
                       <ArrowUpRight
                         className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -350,7 +352,7 @@ export function LandingPage() {
               <Reveal className="aw-reveal-d1 lg:col-span-5">
                 <Link
                   to="/app/math"
-                  className="aw-card-lift group flex h-full flex-col justify-between gap-6 rounded-2xl border border-primary bg-primary p-6 text-canvas no-underline hover:shadow-stage"
+                  className="aw-card-lift aw-forest-stage group flex h-full flex-col justify-between gap-6 rounded-2xl border p-6 text-stage-fg no-underline hover:shadow-stage"
                 >
                   <MathPreview />
                   <div className="flex items-end justify-between gap-4">
@@ -358,12 +360,12 @@ export function LandingPage() {
                       <p className="font-mono text-[11px] uppercase tracking-wider text-highlight">
                         Phase 7
                       </p>
-                      <h3 className="mt-1 font-serif text-3xl font-normal tracking-tight text-canvas">
+                      <h3 className="mt-1 font-serif text-3xl font-normal tracking-tight text-stage-fg">
                         Math
                       </h3>
-                      <p className="text-sm text-secondary">Verified steps &amp; graphs.</p>
+                      <p className="text-sm text-stage-muted">Verified steps &amp; graphs.</p>
                     </div>
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-highlight/40 bg-primary-deep text-highlight transition-all duration-200 group-hover:bg-highlight group-hover:text-ink">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-highlight/40 bg-primary-deep text-highlight transition-all duration-200 group-hover:bg-highlight group-hover:text-on-highlight">
                       <ArrowUpRight
                         className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -390,7 +392,7 @@ export function LandingPage() {
                       </h3>
                       <p className="text-sm text-muted-text">Sketches to clean flowcharts.</p>
                     </div>
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-surface">
+                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-canvas text-primary transition-all duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-on-primary">
                       <ArrowUpRight
                         className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
@@ -404,7 +406,7 @@ export function LandingPage() {
         </section>
 
         {/* 3. Made for touchless interaction — Deep Forest Stage */}
-        <section id="gestures" aria-labelledby="gestures-heading" className="aw-forest-stage text-canvas">
+        <section id="gestures" aria-labelledby="gestures-heading" className="aw-forest-stage text-stage-fg">
           <div className="mx-auto max-w-6xl space-y-12 px-5 py-20 sm:px-8 sm:py-24">
             <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div className="space-y-2">
@@ -413,14 +415,14 @@ export function LandingPage() {
                 </p>
                 <h2
                   id="gestures-heading"
-                  className="font-serif text-4xl font-normal leading-tight tracking-tight text-canvas sm:text-5xl"
+                  className="font-serif text-4xl font-normal leading-tight tracking-tight text-stage-fg sm:text-5xl"
                 >
                   Made for touchless interaction
                 </h2>
               </div>
               <Link
                 to="/app/control"
-                className="aw-btn group inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-highlight px-5 text-sm font-medium text-ink no-underline sm:self-auto"
+                className="aw-btn group inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full bg-highlight px-5 text-sm font-medium text-on-highlight no-underline sm:self-auto"
               >
                 <span>Gesture Control</span>
                 <ArrowRight

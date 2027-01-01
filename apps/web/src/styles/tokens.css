@@ -4,31 +4,38 @@
 @import 'tailwindcss';
 
 /*
- * AirWrite Design Tokens
- * Strictly enforced editorial drafting palette — zero blue/purple/violet/indigo/cyan/neon.
+ * AirWrite Design Tokens — Light & Dark Modes
+ * Strictly enforced editorial forest/sage/ivory palette — zero blue/purple/violet/indigo/cyan/neon.
  */
 @theme {
   /* Reset default Tailwind color palette so forbidden hues cannot be used accidentally */
   --color-*: initial;
 
-  --color-canvas: #f7f7f2;
-  --color-surface: #ffffff;
-  --color-ink: #202522;
-  --color-ink-soft: #2a312d;
-  --color-primary: #244b3b;
-  --color-primary-hover: #1b3a2d;
-  --color-primary-deep: #183328;
-  --color-secondary: #a7b9a5;
-  --color-highlight: #c3c99b;
-  --color-border: #e8e9e2;
-  --color-border-strong: #d2d4c9;
-  --color-muted: #777d76;
-  --color-muted-text: #666c65;
-  --color-error: #9a3b2e;
-  --color-error-surface: #f9efed;
-  --color-error-border: #e4c1bb;
-  --color-sage-tint: #edf0ea;
-  --color-highlight-tint: #f2f3e6;
+  --color-canvas: var(--aw-bg);
+  --color-surface: var(--aw-surface);
+  --color-elevated: var(--aw-elevated);
+  --color-ink: var(--aw-text);
+  --color-ink-soft: var(--aw-ink-soft);
+  --color-primary: var(--aw-primary);
+  --color-primary-hover: var(--aw-primary-hover);
+  --color-primary-deep: var(--aw-primary-deep);
+  --color-on-primary: var(--aw-on-primary);
+  --color-secondary: var(--aw-secondary);
+  --color-highlight: var(--aw-highlight);
+  --color-on-highlight: var(--aw-on-highlight);
+  --color-stage-fg: var(--aw-stage-fg);
+  --color-stage-muted: var(--aw-stage-muted);
+  --color-chrome: var(--aw-chrome-bg);
+  --color-chrome-border: var(--aw-chrome-border);
+  --color-border: var(--aw-border);
+  --color-border-strong: var(--aw-border-strong);
+  --color-muted: var(--aw-muted);
+  --color-muted-text: var(--aw-muted-text);
+  --color-error: var(--aw-error);
+  --color-error-surface: var(--aw-error-surface);
+  --color-error-border: var(--aw-error-border);
+  --color-sage-tint: var(--aw-sage-tint);
+  --color-highlight-tint: var(--aw-highlight-tint);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -45,30 +52,127 @@
   --radius-2xl: 1rem;
   --radius-full: 9999px;
 
-  /* Refined layered shadows derived strictly from #202522 / #183328 */
-  --shadow-subtle: 0 1px 2px 0 rgb(32 37 34 / 0.045), 0 0 0 1px rgb(32 37 34 / 0.015);
-  --shadow-elevated: 0 16px 38px -16px rgb(32 37 34 / 0.16), 0 4px 10px -4px rgb(32 37 34 / 0.06);
-  --shadow-stage: 0 34px 76px -26px rgb(24 51 40 / 0.4), 0 10px 24px -10px rgb(32 37 34 / 0.14);
-  --shadow-float: 0 14px 30px -10px rgb(32 37 34 / 0.22), 0 3px 8px -2px rgb(32 37 34 / 0.08);
+  /* Theme-aware layered shadows */
+  --shadow-subtle: var(--aw-shadow-subtle);
+  --shadow-elevated: var(--aw-shadow-elevated);
+  --shadow-stage: var(--aw-shadow-stage);
+  --shadow-float: var(--aw-shadow-float);
 }
 
-:root {
+:root,
+:root[data-theme='light'] {
   color-scheme: light;
   --aw-bg: #f7f7f2;
   --aw-surface: #ffffff;
+  --aw-elevated: #ffffff;
   --aw-text: #202522;
+  --aw-ink-soft: #2a312d;
   --aw-primary: #244b3b;
   --aw-primary-hover: #1b3a2d;
   --aw-primary-deep: #183328;
+  --aw-on-primary: #ffffff;
   --aw-secondary: #a7b9a5;
   --aw-highlight: #c3c99b;
+  --aw-on-highlight: #202522;
+  --aw-stage-fg: #f2f3ec;
+  --aw-stage-muted: #c2cdc1;
+  --aw-chrome-bg: #202522;
+  --aw-chrome-border: #2a312d;
   --aw-border: #e8e9e2;
   --aw-border-strong: #d2d4c9;
   --aw-muted: #777d76;
   --aw-muted-text: #666c65;
   --aw-error: #9a3b2e;
+  --aw-error-surface: #f9efed;
+  --aw-error-border: #e4c1bb;
+  --aw-sage-tint: #edf0ea;
+  --aw-highlight-tint: #f2f3e6;
+
+  /* SVG semantic drawing tokens (light) */
+  --aw-svg-paper: #ffffff;
+  --aw-svg-plate: #f7f7f2;
+  --aw-svg-stroke: #244b3b;
+  --aw-svg-guide: #e2e4da;
+  --aw-svg-ink: #202522;
+  --aw-svg-muted: #666c65;
+  --aw-svg-mesh: #a7b9a5;
+  --aw-svg-border: #d2d4c9;
+
+  /* Atmospheric tones & shadows (light) */
+  --aw-grid-dot: rgb(36 75 59 / 0.13);
+  --aw-grid-dot-dark: rgb(167 185 165 / 0.2);
+  --aw-grid-line-dark: rgb(167 185 165 / 0.07);
+  --aw-ambient-a: rgb(195 201 155 / 0.32);
+  --aw-ambient-b: rgb(167 185 165 / 0.22);
+  --aw-stage-gradient: linear-gradient(158deg, #244b3b 0%, #183328 100%);
+  --aw-stage-glow: rgb(195 201 155 / 0.17);
+  --aw-stage-border: #183328;
+  --aw-stage-tile: rgb(24 51 40 / 0.45);
+  --aw-stage-tile-hover: rgb(24 51 40 / 0.68);
+  --aw-backdrop: rgb(32 37 34 / 0.35);
+  --aw-shadow-subtle: 0 1px 2px 0 rgb(32 37 34 / 0.045), 0 0 0 1px rgb(32 37 34 / 0.015);
+  --aw-shadow-elevated: 0 16px 38px -16px rgb(32 37 34 / 0.16), 0 4px 10px -4px rgb(32 37 34 / 0.06);
+  --aw-shadow-stage: 0 34px 76px -26px rgb(24 51 40 / 0.4), 0 10px 24px -10px rgb(32 37 34 / 0.14);
+  --aw-shadow-float: 0 14px 30px -10px rgb(32 37 34 / 0.22), 0 3px 8px -2px rgb(32 37 34 / 0.08);
+
   --aw-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --aw-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --aw-bg: #151a17;
+  --aw-surface: #1d241f;
+  --aw-elevated: #252d27;
+  --aw-text: #f2f3ec;
+  --aw-ink-soft: #313b33;
+  --aw-primary: #a7b9a5;
+  --aw-primary-hover: #b8c8b6;
+  --aw-primary-deep: #111613;
+  --aw-on-primary: #151a17;
+  --aw-secondary: #829680;
+  --aw-highlight: #c3c99b;
+  --aw-on-highlight: #151a17;
+  --aw-stage-fg: #f2f3ec;
+  --aw-stage-muted: #c2cdc1;
+  --aw-chrome-bg: #101512;
+  --aw-chrome-border: #2a332c;
+  --aw-border: #343e36;
+  --aw-border-strong: #465348;
+  --aw-muted: #98a397;
+  --aw-muted-text: #b4bdb3;
+  --aw-error: #e18a7d;
+  --aw-error-surface: #34201d;
+  --aw-error-border: #6a3932;
+  --aw-sage-tint: #252f28;
+  --aw-highlight-tint: #2b3226;
+
+  /* SVG semantic drawing tokens (dark) */
+  --aw-svg-paper: #1d241f;
+  --aw-svg-plate: #151a17;
+  --aw-svg-stroke: #c3c99b;
+  --aw-svg-guide: #303a32;
+  --aw-svg-ink: #f2f3ec;
+  --aw-svg-muted: #b4bdb3;
+  --aw-svg-mesh: #8ea38c;
+  --aw-svg-border: #3e4b40;
+
+  /* Atmospheric tones & shadows (dark) */
+  --aw-grid-dot: rgb(167 185 165 / 0.14);
+  --aw-grid-dot-dark: rgb(195 201 155 / 0.16);
+  --aw-grid-line-dark: rgb(167 185 165 / 0.08);
+  --aw-ambient-a: rgb(167 185 165 / 0.12);
+  --aw-ambient-b: rgb(195 201 155 / 0.08);
+  --aw-stage-gradient: linear-gradient(158deg, #1f392e 0%, #12211b 100%);
+  --aw-stage-glow: rgb(195 201 155 / 0.11);
+  --aw-stage-border: #343e36;
+  --aw-stage-tile: rgb(16 22 18 / 0.55);
+  --aw-stage-tile-hover: rgb(22 31 25 / 0.78);
+  --aw-backdrop: rgb(10 14 12 / 0.62);
+  --aw-shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.28), 0 0 0 1px rgb(242 243 236 / 0.02);
+  --aw-shadow-elevated: 0 18px 42px -16px rgb(0 0 0 / 0.55), 0 4px 12px -4px rgb(0 0 0 / 0.32);
+  --aw-shadow-stage: 0 36px 80px -26px rgb(0 0 0 / 0.72), 0 10px 26px -10px rgb(0 0 0 / 0.42);
+  --aw-shadow-float: 0 14px 32px -10px rgb(0 0 0 / 0.58), 0 3px 8px -2px rgb(0 0 0 / 0.35);
 }
 
 @layer base {
@@ -106,13 +210,27 @@
   }
 
   ::selection {
-    background-color: #c3c99b;
-    color: #202522;
+    background-color: var(--aw-highlight);
+    color: var(--aw-on-highlight);
   }
 
   :focus-visible {
     outline: 2px solid var(--aw-primary);
     outline-offset: 2px;
+  }
+
+  /* Subtle synchronized colour transition during active theme toggle */
+  html.aw-theme-switching,
+  html.aw-theme-switching *,
+  html.aw-theme-switching *::before,
+  html.aw-theme-switching *::after {
+    transition:
+      background-color 260ms var(--aw-ease),
+      color 260ms var(--aw-ease),
+      border-color 260ms var(--aw-ease),
+      fill 260ms var(--aw-ease),
+      stroke 260ms var(--aw-ease),
+      box-shadow 260ms var(--aw-ease) !important;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -140,27 +258,27 @@
 
 /* Drafting grids — light and dark forest variants */
 .drafting-grid {
-  background-image: radial-gradient(circle, rgb(36 75 59 / 0.13) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--aw-grid-dot) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
 .drafting-grid-dark {
-  background-image: radial-gradient(circle, rgb(167 185 165 / 0.2) 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--aw-grid-dot-dark) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .drafting-lines-dark {
   background-image:
-    linear-gradient(to right, rgb(167 185 165 / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(167 185 165 / 0.07) 1px, transparent 1px);
+    linear-gradient(to right, var(--aw-grid-line-dark) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--aw-grid-line-dark) 1px, transparent 1px);
   background-size: 38px 38px;
 }
 
 /* Organic subtle tonal surfaces with ultra-gentle ambient drift */
 .aw-hero-ambient {
   background:
-    radial-gradient(58% 52% at 76% 38%, rgb(195 201 155 / 0.32) 0%, transparent 72%),
-    radial-gradient(48% 44% at 18% 82%, rgb(167 185 165 / 0.22) 0%, transparent 70%),
+    radial-gradient(58% 52% at 76% 38%, var(--aw-ambient-a) 0%, transparent 72%),
+    radial-gradient(48% 44% at 18% 82%, var(--aw-ambient-b) 0%, transparent 70%),
     var(--aw-bg);
   background-size: 120% 120%;
   animation: aw-ambient-drift 18s ease-in-out infinite alternate;
@@ -168,13 +286,28 @@
 
 .aw-forest-stage {
   background:
-    radial-gradient(65% 65% at 86% 16%, rgb(195 201 155 / 0.17) 0%, transparent 66%),
-    linear-gradient(158deg, #244b3b 0%, #183328 100%);
-  box-shadow: inset 0 1px 0 rgb(247 247 242 / 0.08);
+    radial-gradient(65% 65% at 86% 16%, var(--aw-stage-glow) 0%, transparent 66%),
+    var(--aw-stage-gradient);
+  border-color: var(--aw-stage-border);
+  box-shadow: inset 0 1px 0 rgb(242 243 236 / 0.08);
+}
+
+.aw-stage-tile {
+  background-color: var(--aw-stage-tile);
+}
+
+@media (hover: hover) {
+  .aw-stage-tile:hover {
+    background-color: var(--aw-stage-tile-hover);
+  }
 }
 
 .aw-chrome-highlight {
-  box-shadow: inset 0 1px 0 rgb(247 247 242 / 0.09);
+  box-shadow: inset 0 1px 0 rgb(242 243 236 / 0.09);
+}
+
+.aw-backdrop-tint {
+  background-color: var(--aw-backdrop);
 }
 
 /* Keyframes — calm, kinetic, precision drafting motion */

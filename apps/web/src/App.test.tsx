@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { THEME_STORAGE_KEY, ThemeProvider } from './lib/theme';
 
 const MOCK_HEALTH_OK = {
   status: 'ok' as const,
@@ -30,9 +31,11 @@ function stubHealthyApi() {
 
 function renderAt(path: string) {
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+    <ThemeProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <App />
+      </MemoryRouter>
+    </ThemeProvider>,
   );
 }
 
@@ -40,6 +43,8 @@ describe('AirWrite Phase 2 — Redesigned Landing, Dashboard & Navigation', () =
   beforeEach(() => {
     vi.restoreAllMocks();
     window.localStorage.clear();
+    document.documentElement.dataset['theme'] = 'light';
+    document.documentElement.classList.remove('aw-theme-switching');
   });
 
   it('renders the redesigned landing page with concise visual sections and CTAs', () => {
@@ -197,5 +202,46 @@ describe('AirWrite Phase 2 — Redesigned Landing, Dashboard & Navigation', () =
     expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Landing page/i })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: /Open Dashboard/i })).toHaveAttribute('href', '/app');
+  });
+
+  it('defaults to light mode with Moon icon, toggles to dark mode with Sun icon, and persists in localStorage', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+
+    expect(document.documentElement.dataset['theme']).toBe('light');
+
+    const toDark = screen.getByRole('button', { name: /Switch to dark mode/i });
+    expect(toDark).toHaveAttribute('aria-pressed', 'false');
+    expect(toDark.querySelector('.lucide-moon')).toHaveClass('opacity-100');
+    expect(toDark.querySelector('.lucide-sun')).toHaveClass('opacity-0');
+
+    await user.click(toDark);
+
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+
+    const toLight = screen.getByRole('button', { name: /Switch to light mode/i });
+    expect(toLight).toHaveAttribute('aria-pressed', 'true');
+    expect(toLight.querySelector('.lucide-sun')).toHaveClass('opacity-100');
+    expect(toLight.querySelector('.lucide-moon')).toHaveClass('opacity-0');
+
+    await user.click(toLight);
+
+    expect(document.documentElement.dataset['theme']).toBe('light');
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+    expect(screen.getByRole('button', { name: /Switch to dark mode/i }).querySelector('.lucide-moon')).toHaveClass('opacity-100');
+  });
+
+  it('restores saved dark mode from localStorage on initial render with Sun icon visible', () => {
+    delete document.documentElement.dataset['theme'];
+    window.localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+
+    renderAt('/');
+
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    const toggle = screen.getByRole('button', { name: /Switch to light mode/i });
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    expect(toggle.querySelector('.lucide-sun')).toHaveClass('opacity-100');
+    expect(toggle.querySelector('.lucide-moon')).toHaveClass('opacity-0');
   });
 });

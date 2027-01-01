@@ -1,13 +1,17 @@
 import { Link } from 'react-router';
 import { ArrowLeft } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
+import { ThemeToggle } from '../components/ThemeToggle';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export function NotFoundPage() {
   useDocumentTitle('Page not found — AirWrite');
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-5 py-16 text-center text-ink">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-canvas px-5 py-16 text-center text-ink">
+      <div className="fixed top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="aw-enter max-w-md space-y-5">
         <div className="flex justify-center">
           <BrandMark className="size-9" />
@@ -22,7 +26,7 @@ export function NotFoundPage() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             to="/"
-            className="aw-btn group inline-flex min-h-10 items-center gap-2 rounded-full border border-primary bg-primary px-5 text-sm font-medium text-surface no-underline hover:bg-primary-hover"
+            className="aw-btn group inline-flex min-h-10 items-center gap-2 rounded-full border border-primary bg-primary px-5 text-sm font-medium text-on-primary no-underline hover:bg-primary-hover"
           >
             <ArrowLeft
               className="size-4 transition-transform duration-200 ease-out group-hover:-translate-x-0.5"

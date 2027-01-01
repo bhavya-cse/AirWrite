@@ -4,6 +4,7 @@ import { Menu, MoreHorizontal, PanelLeftClose, PanelLeftOpen, X } from 'lucide-r
 import { APP_NAV_ITEMS, MOBILE_BOTTOM_NAV_PATHS, type AppNavItem } from '../lib/navigation';
 import { cn } from '../lib/cn';
 import { BrandMark } from './BrandMark';
+import { ThemeToggle } from './ThemeToggle';
 
 const SIDEBAR_STORAGE_KEY = 'airwrite:sidebar-collapsed';
 
@@ -138,7 +139,7 @@ export function AppShell() {
                                 'group relative flex items-center rounded-xl px-3 py-2.5 text-sm no-underline transition-all duration-150',
                                 collapsed ? 'justify-center px-0' : 'justify-between gap-2',
                                 isActive
-                                  ? 'bg-primary font-medium text-canvas shadow-subtle'
+                                  ? 'bg-primary font-medium text-on-primary shadow-subtle'
                                   : 'text-ink hover:bg-sage-tint/70 hover:text-primary',
                               )
                             }
@@ -149,7 +150,7 @@ export function AppShell() {
                                   <Icon
                                     className={cn(
                                       'size-4 shrink-0 transition-transform duration-150 group-hover:scale-105',
-                                      isActive ? 'text-highlight' : 'text-muted-text group-hover:text-primary',
+                                      isActive ? 'text-on-primary' : 'text-muted-text group-hover:text-primary',
                                     )}
                                     aria-hidden="true"
                                   />
@@ -159,7 +160,7 @@ export function AppShell() {
                                   <span
                                     className={cn(
                                       'shrink-0 font-mono text-[10px]',
-                                      isActive ? 'text-highlight' : 'text-muted-text',
+                                      isActive ? 'text-on-primary/80' : 'text-muted-text',
                                     )}
                                   >
                                     {item.phase.replace('Phases ', 'P').replace('Phase ', 'P')}
@@ -179,22 +180,27 @@ export function AppShell() {
 
           <div className="border-t border-border p-3">
             {collapsed ? (
-              <Link
-                to="/"
-                title="Back to landing page"
-                aria-label="Back to landing page"
-                className="flex items-center justify-center rounded-lg p-2 text-muted-text hover:bg-canvas hover:text-primary"
-              >
-                <BrandMark className="size-6" />
-              </Link>
+              <div className="flex flex-col items-center gap-2">
+                <ThemeToggle />
+                <Link
+                  to="/"
+                  title="Back to landing page"
+                  aria-label="Back to landing page"
+                  className="group flex items-center justify-center rounded-lg p-2 text-muted-text hover:bg-canvas hover:text-primary"
+                >
+                  <BrandMark className="size-6" />
+                </Link>
+              </div>
             ) : (
-              <Link
-                to="/"
-                className="flex items-center justify-between rounded-xl px-3 py-2 text-xs text-muted-text no-underline transition-colors duration-150 hover:bg-canvas hover:text-ink"
-              >
-                <span>← Overview</span>
-                <span className="font-mono text-[10px]">Phase 2</span>
-              </Link>
+              <div className="flex items-center justify-between gap-2">
+                <Link
+                  to="/"
+                  className="flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 text-xs text-muted-text no-underline transition-colors duration-150 hover:bg-canvas hover:text-ink"
+                >
+                  <span className="truncate">← Overview</span>
+                </Link>
+                <ThemeToggle />
+              </div>
             )}
           </div>
         </aside>
@@ -205,7 +211,7 @@ export function AppShell() {
           <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border bg-surface/95 px-4 backdrop-blur-xs lg:hidden">
             <Link
               to="/"
-              className="flex items-center gap-2 text-ink no-underline"
+              className="group flex items-center gap-2 text-ink no-underline"
               aria-label="AirWrite home"
             >
               <BrandMark className="size-6" />
@@ -216,18 +222,21 @@ export function AppShell() {
               {currentItem?.label ?? 'Workspace'}
             </span>
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(true);
-              }}
-              aria-label="Open navigation menu"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-drawer"
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-border bg-canvas text-ink hover:bg-sage-tint cursor-pointer"
-            >
-              <Menu className="size-4" aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(true);
+                }}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav-drawer"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-canvas text-ink hover:bg-sage-tint cursor-pointer"
+              >
+                <Menu className="size-4" aria-hidden="true" />
+              </button>
+            </div>
           </header>
 
           {/* Main page content with smooth route transition */}
@@ -252,7 +261,7 @@ export function AppShell() {
           id="mobile-nav-drawer"
         >
           <div
-            className="aw-backdrop-in fixed inset-0 bg-ink/35 backdrop-blur-[1px]"
+            className="aw-backdrop-in aw-backdrop-tint fixed inset-0 backdrop-blur-[1px]"
             aria-hidden="true"
             onClick={() => {
               setMobileMenuOpen(false);
@@ -296,7 +305,7 @@ export function AppShell() {
                                 cn(
                                   'flex min-h-11 items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm no-underline transition-colors duration-150',
                                   isActive
-                                    ? 'bg-primary font-medium text-canvas'
+                                    ? 'bg-primary font-medium text-on-primary'
                                     : 'text-ink hover:bg-sage-tint/70 hover:text-primary',
                                 )
                               }
@@ -307,7 +316,7 @@ export function AppShell() {
                                     <Icon
                                       className={cn(
                                         'size-4 shrink-0',
-                                        isActive ? 'text-highlight' : 'text-muted-text',
+                                        isActive ? 'text-on-primary' : 'text-muted-text',
                                       )}
                                       aria-hidden="true"
                                     />
@@ -317,7 +326,7 @@ export function AppShell() {
                                     <span
                                       className={cn(
                                         'font-mono text-[10px]',
-                                        isActive ? 'text-highlight' : 'text-muted-text',
+                                        isActive ? 'text-on-primary/80' : 'text-muted-text',
                                       )}
                                     >
                                       {item.phase.replace('Phases ', 'P').replace('Phase ', 'P')}

@@ -23,16 +23,16 @@ export function DashboardPage() {
   return (
     <div className="space-y-8">
       {/* Dramatic Deep-Forest Creative Welcome Hero */}
-      <section className="aw-enter aw-forest-stage drafting-lines-dark relative overflow-hidden rounded-2xl border border-primary-deep px-6 py-8 text-canvas shadow-elevated sm:px-8 sm:py-10">
+      <section className="aw-enter aw-forest-stage drafting-lines-dark relative overflow-hidden rounded-2xl border px-6 py-8 text-stage-fg shadow-elevated sm:px-8 sm:py-10">
         <div className="relative z-10 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="space-y-2.5">
             <p className="font-mono text-[11px] uppercase tracking-widest text-highlight">
               Workspace
             </p>
-            <h1 className="font-serif text-4xl font-normal tracking-[-0.02em] text-canvas sm:text-5xl">
+            <h1 className="font-serif text-4xl font-normal tracking-[-0.02em] text-stage-fg sm:text-5xl">
               Welcome to AirWrite
             </h1>
-            <p className="max-w-md text-sm text-secondary">
+            <p className="max-w-md text-sm text-stage-muted">
               Start a session or explore any module below.
             </p>
           </div>
@@ -40,7 +40,7 @@ export function DashboardPage() {
           <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end">
             <Link
               to="/app/studio"
-              className="aw-btn group inline-flex min-h-12 items-center gap-2 rounded-full bg-highlight px-6 text-sm font-medium text-ink no-underline"
+              className="aw-btn group inline-flex min-h-12 items-center gap-2 rounded-full bg-highlight px-6 text-sm font-medium text-on-highlight no-underline"
             >
               <span>New Session</span>
               <ArrowRight
@@ -55,7 +55,7 @@ export function DashboardPage() {
                 type="button"
                 onClick={refreshCamera}
                 title="Refresh read-only camera check"
-                className="aw-btn inline-flex min-h-8 items-center gap-1.5 rounded-full border border-secondary/35 bg-primary-deep/60 px-3 text-xs text-canvas hover:border-highlight/60 cursor-pointer"
+                className="aw-btn inline-flex min-h-8 items-center gap-1.5 rounded-full border border-secondary/35 bg-primary-deep/70 px-3 text-xs text-stage-fg hover:border-highlight/60 cursor-pointer"
               >
                 <Camera className="size-3.5 text-highlight" aria-hidden="true" />
                 <span>
@@ -73,7 +73,7 @@ export function DashboardPage() {
 
               <Link
                 to="/app/settings"
-                className="aw-btn inline-flex min-h-8 items-center gap-1.5 rounded-full border border-secondary/35 bg-primary-deep/60 px-3 text-xs text-canvas no-underline hover:border-highlight/60"
+                className="aw-btn inline-flex min-h-8 items-center gap-1.5 rounded-full border border-secondary/35 bg-primary-deep/70 px-3 text-xs text-stage-fg no-underline hover:border-highlight/60"
               >
                 <Server className="size-3.5 text-highlight" aria-hidden="true" />
                 <span>
@@ -87,7 +87,7 @@ export function DashboardPage() {
                 type="button"
                 onClick={recheck}
                 aria-label="Recheck backend API status"
-                className="aw-btn inline-flex size-8 items-center justify-center rounded-full border border-secondary/35 bg-primary-deep/60 text-canvas hover:border-highlight/60 cursor-pointer"
+                className="aw-btn inline-flex size-8 items-center justify-center rounded-full border border-secondary/35 bg-primary-deep/70 text-stage-fg hover:border-highlight/60 cursor-pointer"
               >
                 <RefreshCw
                   className={cn('size-3.5', health.kind === 'loading' && 'animate-spin')}
@@ -162,7 +162,7 @@ export function DashboardPage() {
                 className={cn(
                   'aw-card-lift group flex flex-col justify-between gap-4 rounded-2xl border p-5 no-underline',
                   isDarkTile
-                    ? 'border-primary bg-primary text-canvas hover:shadow-stage'
+                    ? 'aw-forest-stage text-stage-fg hover:shadow-stage'
                     : 'border-border bg-surface text-ink hover:border-secondary hover:shadow-elevated',
                 )}
               >
@@ -170,7 +170,7 @@ export function DashboardPage() {
                   className={cn(
                     'flex h-24 items-center justify-center overflow-hidden rounded-xl border px-4',
                     isDarkTile
-                      ? 'drafting-lines-dark border-primary-deep bg-primary-deep'
+                      ? 'drafting-lines-dark border-secondary/20 bg-primary-deep'
                       : 'drafting-grid border-border bg-canvas',
                   )}
                 >
@@ -190,7 +190,7 @@ export function DashboardPage() {
                       <span
                         className={cn(
                           'font-serif text-xl',
-                          isDarkTile ? 'text-canvas' : 'text-ink',
+                          isDarkTile ? 'text-stage-fg' : 'text-ink',
                         )}
                       >
                         {item.label}
