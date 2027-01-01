@@ -1,356 +1,147 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
-import { ApiError, fetchApiHealth, type HealthResponse } from './lib/api';
-import { getEnv } from './lib/env';
-import {
-  Badge,
-  Button,
-  Card,
-  CardBody,
-  CardHeader,
-  EmptyState,
-  ErrorState,
-  InlineAlert,
-  Input,
-  LoadingState,
-  StatusIndicator,
-} from './components/ui';
-
-type HealthState =
-  | { readonly kind: 'loading' }
-  | { readonly kind: 'online'; readonly data: HealthResponse }
-  | { readonly kind: 'offline'; readonly message: string; readonly code: string };
-
-interface Swatch {
-  readonly name: string;
-  readonly hex: string;
-  readonly role: string;
-  readonly className: string;
-}
-
-const PALETTE_SWATCHES: readonly Swatch[] = [
-  { name: 'Background', hex: '#F7F7F2', role: 'Canvas surface', className: 'bg-canvas border-border-strong' },
-  { name: 'Surface', hex: '#FFFFFF', role: 'Cards & panels', className: 'bg-surface border-border-strong' },
-  { name: 'Ink', hex: '#202522', role: 'Primary text', className: 'bg-ink border-ink' },
-  { name: 'Primary', hex: '#244B3B', role: 'Actions & focus', className: 'bg-primary border-primary' },
-  { name: 'Secondary', hex: '#A7B9A5', role: 'Fills & accents only', className: 'bg-secondary border-secondary' },
-  { name: 'Highlight', hex: '#C3C99B', role: 'Selection & highlights', className: 'bg-highlight border-highlight' },
-  { name: 'Border', hex: '#E8E9E2', role: 'Hairline dividers', className: 'bg-border border-border-strong' },
-  { name: 'Muted text', hex: '#666C65', role: 'Small secondary (WCAG AA)', className: 'bg-muted-text border-muted-text' },
-  { name: 'Error', hex: '#9A3B2E', role: 'Errors & offline state', className: 'bg-error border-error' },
-];
+import { Route, Routes } from 'react-router';
+import { AppShell } from './components/AppShell';
+import { ScrollToTop } from './components/ScrollToTop';
+import { DashboardPage } from './pages/DashboardPage';
+import { LandingPage } from './pages/LandingPage';
+import { ModulePreviewPage } from './pages/ModulePreviewPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { SettingsPage } from './pages/SettingsPage';
 
 export function App() {
-  const [health, setHealth] = useState<HealthState>({ kind: 'loading' });
-  const [sampleInput, setSampleInput] = useState('');
-  const abortRef = useRef<AbortController | null>(null);
-  const { apiBaseUrl } = getEnv();
-
-  const runHealthCheck = useCallback(async () => {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    setHealth({ kind: 'loading' });
-
-    try {
-      const data = await fetchApiHealth(controller.signal);
-      if (!controller.signal.aborted) {
-        setHealth({ kind: 'online', data });
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') {
-        return;
-      }
-      if (!controller.signal.aborted) {
-        if (error instanceof ApiError) {
-          setHealth({ kind: 'offline', message: error.message, code: error.code });
-        } else {
-          setHealth({
-            kind: 'offline',
-            message: 'An unexpected error occurred while checking the API.',
-            code: 'unknown_error',
-          });
-        }
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    void runHealthCheck();
-    return () => {
-      abortRef.current?.abort();
-    };
-  }, [runHealthCheck]);
-
-  const inputError =
-    sampleInput.length > 0 && sampleInput.trim().length < 3
-      ? 'Enter at least 3 characters to preview valid input state.'
-      : undefined;
-
   return (
-    <div className="min-h-screen bg-canvas text-ink">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary focus:border focus:border-primary"
-      >
-        Skip to main content
-      </a>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
 
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
-          <div className="flex items-baseline gap-3">
-            <span className="font-serif text-2xl font-medium tracking-tight text-ink">
-              AirWrite
-            </span>
-            <Badge tone="neutral">Phase 1 · Foundation</Badge>
-          </div>
-          <div className="flex items-center gap-3">
-            {health.kind === 'loading' && (
-              <StatusIndicator status="loading" label="Checking API" />
-            )}
-            {health.kind === 'online' && (
-              <StatusIndicator status="online" label="API online" />
-            )}
-            {health.kind === 'offline' && (
-              <StatusIndicator status="offline" label="API offline" />
-            )}
-          </div>
-        </div>
-      </header>
+        <Route path="/app" element={<AppShell />}>
+          <Route index element={<DashboardPage />} />
 
-      <main id="main-content" className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
-        <section className="space-y-3 border-b border-border pb-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-text">
-            Your hands are the interface.
-          </p>
-          <h1 className="font-serif text-4xl font-normal leading-tight tracking-tight text-ink sm:text-5xl">
-            Foundation &amp; Design System
-          </h1>
-          <p className="max-w-2xl text-sm leading-relaxed text-muted-text">
-            Monorepo scaffolding, strict tooling, design tokens, base accessible components, and a
-            live backend health check. Navigation links for Studio, Control, Intelligence, Math, and
-            Diagrams will be added only as each phase is implemented.
-          </p>
-        </section>
+          <Route
+            path="studio"
+            element={
+              <ModulePreviewPage
+                routePath="/app/studio"
+                title="AirWrite Studio"
+                phase="Phases 3–4"
+                summary="Real-time webcam hand tracking and an offline-first vector drawing canvas with mouse, touch, and pen fallback."
+                deliverables={[
+                  'MediaPipe HandLandmarker running in a Web Worker with GPU/CPU fallback (Phase 3).',
+                  'Camera lifecycle handling: denial, missing device, busy device, unplug recovery, and tab pause (Phase 3).',
+                  'Aspect-corrected coordinate mapping, active region, One Euro filter, and live debug overlay (Phase 3).',
+                  'Pinch state machine with hysteresis, calibration flow, and 150 ms hand-loss gap tolerance (Phase 4).',
+                  'Vector stroke engine, brush/eraser tools, undo/redo, PNG/SVG/JSON export, and IndexedDB autosave (Phase 4).',
+                ]}
+                boundaryNote="Webcam frames stay inside the browser and are never transmitted or stored. Drawing will work even when the FastAPI backend is offline."
+              />
+            }
+          />
 
-        <section aria-labelledby="api-health-heading" className="space-y-4">
-          <Card>
-            <CardHeader className="flex-wrap">
-              <div className="space-y-1">
-                <h2 id="api-health-heading" className="font-serif text-2xl font-normal text-ink">
-                  Backend API Health
-                </h2>
-                <p className="font-mono text-xs text-muted-text">GET {apiBaseUrl}/health</p>
-              </div>
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => void runHealthCheck()}
-                isLoading={health.kind === 'loading'}
-                leadingIcon={<RefreshCw className="size-3.5" aria-hidden="true" />}
-              >
-                Recheck
-              </Button>
-            </CardHeader>
-            <CardBody className="space-y-4">
-              {health.kind === 'loading' && (
-                <LoadingState label="Requesting live status from the FastAPI backend..." />
-              )}
+          <Route
+            path="recognize"
+            element={
+              <ModulePreviewPage
+                routePath="/app/recognize"
+                title="Intelligence"
+                phase="Phase 6"
+                summary="Convert cropped ink strokes into editable text using line segmentation and TrOCR, with optional server-side LLM enhancement."
+                deliverables={[
+                  'Render only dark-ink-on-white stroke crops—never webcam frames—with optional selection box.',
+                  'Geometric line segmentation before per-line TrOCR inference behind a swappable backend interface.',
+                  'Side-by-side source image and editable output without invented confidence scores.',
+                  'Optional server-side LLM correction, enhancement, and summarisation with before/after consent.',
+                  'Graceful fallback to basic local spelling correction when no LLM API key is configured.',
+                ]}
+                boundaryNote="LLM API keys stay strictly server-side, and users are notified before any text leaves AirWrite."
+              />
+            }
+          />
 
-              {health.kind === 'offline' && (
-                <div className="space-y-3">
-                  <ErrorState
-                    title="Backend API is unreachable"
-                    message={health.message}
-                    action={
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() => void runHealthCheck()}
-                        leadingIcon={<RefreshCw className="size-3.5" aria-hidden="true" />}
-                      >
-                        Retry connection
-                      </Button>
-                    }
-                  />
-                  <p className="font-mono text-xs text-muted-text">
-                    Error code: {health.code}
-                  </p>
-                </div>
-              )}
+          <Route
+            path="math"
+            element={
+              <ModulePreviewPage
+                routePath="/app/math"
+                title="Math Studio"
+                phase="Phase 7"
+                summary="Recognise handwritten expressions into editable LaTeX with live KaTeX preview, then solve deterministically with SymPy."
+                deliverables={[
+                  'Pix2Text-MFR (ONNX Runtime) handwriting-to-LaTeX recognition plus direct typing fallback.',
+                  'User confirmation step with live KaTeX rendering before any solver call.',
+                  'Allow-listed grammar parser running SymPy in a sandboxed subprocess with timeout and memory limits.',
+                  'Rule-based step generation with substitution verification for arithmetic, algebra, and linear systems.',
+                  'Discontinuity-aware SVG graphing for y = f(x) with zoom and pan.',
+                ]}
+                boundaryNote="User math input is never passed to eval or sympify, and an LLM never computes mathematical answers."
+              />
+            }
+          />
 
-              {health.kind === 'online' && (
-                <div className="space-y-4">
-                  <InlineAlert tone="success" title="Connected to live API">
-                    All values below come directly from <code className="font-mono">{apiBaseUrl}/health</code>.
-                    No simulated metrics are displayed.
-                  </InlineAlert>
+          <Route
+            path="diagrams"
+            element={
+              <ModulePreviewPage
+                routePath="/app/diagrams"
+                title="Diagram Studio"
+                phase="Phase 8"
+                summary="Editable flowcharts, mind maps, and tree diagrams with deterministic geometric conversion from rough sketches."
+                deliverables={[
+                  'React Flow canvas with process, decision, start/end, rectangle, ellipse, and text nodes.',
+                  'Templates and auto-layout (dagre or elkjs) for flowcharts, mind maps, and trees.',
+                  'Pure geometry detector for line, arrow, rectangle, ellipse, triangle, and diamond.',
+                  'Preview-first conversion that preserves original ink and leaves ambiguous strokes untouched.',
+                  'Export and lossless round-trip in PNG, SVG, and JSON.',
+                ]}
+                boundaryNote="Shape conversion runs deterministically in TypeScript without any ML model dependency."
+              />
+            }
+          />
 
-                  <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="rounded-md border border-border bg-canvas px-3.5 py-2.5">
-                      <dt className="text-xs text-muted-text">Service</dt>
-                      <dd className="mt-0.5 font-mono text-sm text-ink">{health.data.service}</dd>
-                    </div>
-                    <div className="rounded-md border border-border bg-canvas px-3.5 py-2.5">
-                      <dt className="text-xs text-muted-text">Version</dt>
-                      <dd className="mt-0.5 font-mono text-sm text-ink">{health.data.version}</dd>
-                    </div>
-                    <div className="rounded-md border border-border bg-canvas px-3.5 py-2.5">
-                      <dt className="text-xs text-muted-text">Environment</dt>
-                      <dd className="mt-0.5 font-mono text-sm text-ink">{health.data.environment}</dd>
-                    </div>
-                    <div className="rounded-md border border-border bg-canvas px-3.5 py-2.5">
-                      <dt className="text-xs text-muted-text">Database</dt>
-                      <dd className="mt-0.5 font-mono text-sm text-ink">{health.data.database}</dd>
-                    </div>
-                  </dl>
+          <Route
+            path="control"
+            element={
+              <ModulePreviewPage
+                routePath="/app/control"
+                title="Gesture Control"
+                phase="Phase 5"
+                summary="In-app touchless cursor, dwell-confirmed commands, contextual mappings, calibration, and PDF.js slide navigation."
+                deliverables={[
+                  'Rule-based finger-angle classifier supporting rotated hands (point, pinch, open palm, fist, two fingers).',
+                  'Dwell hold progress ring and cooldown timer; discrete commands never fire while drawing.',
+                  'Contextual mappings for Studio, Navigation, and Slides with conflict prevention.',
+                  'Live gesture tester, sensitivity sliders, handedness toggle, and instant keyboard disable shortcut.',
+                  'Slide mode powered by PDF.js with swipe navigation and fist-held exit.',
+                ]}
+                boundaryNote="Gesture control operates inside AirWrite only—it does not control your OS cursor or other applications."
+              />
+            }
+          />
 
-                  <div className="space-y-2 border-t border-border pt-4">
-                    <h3 className="text-xs font-medium text-ink">Model readiness</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {Object.entries(health.data.models).map(([name, state]) => (
-                        <StatusIndicator
-                          key={name}
-                          status="pending"
-                          label={`${name}: ${state}`}
-                        />
-                      ))}
-                    </div>
-                  </div>
+          <Route
+            path="history"
+            element={
+              <ModulePreviewPage
+                routePath="/app/history"
+                title="History"
+                phase="Phase 9"
+                summary="Search, filter, open, duplicate, export, and delete saved writing sessions, math sheets, and diagrams."
+                deliverables={[
+                  'Unified repository interface backed by IndexedDB for guests and PostgreSQL for signed-in accounts.',
+                  'Optional email/password auth with Argon2 hashing, HttpOnly cookies, CSRF protection, and rate limiting.',
+                  'Guest-to-account import flow with owner-scoped CRUD endpoints.',
+                  'Search and filter by document type (writing, math, diagram) and date.',
+                  'Full data export and account/data deletion controls.',
+                ]}
+                boundaryNote="PostgreSQL is intentionally not configured yet; /api/v1/health reports database: not_configured."
+              />
+            }
+          />
 
-                  <p className="font-mono text-xs text-muted-text">
-                    Checked at: {health.data.timestamp}
-                  </p>
-                </div>
-              )}
-            </CardBody>
-          </Card>
-        </section>
+          <Route path="settings" element={<SettingsPage />} />
+        </Route>
 
-        <section aria-labelledby="typography-heading" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <Card>
-            <CardHeader>
-              <div className="space-y-1">
-                <h2 id="typography-heading" className="font-serif text-2xl font-normal text-ink">
-                  Typography
-                </h2>
-                <p className="text-xs text-muted-text">
-                  Self-hosted variable fonts loaded locally without external CDNs.
-                </p>
-              </div>
-            </CardHeader>
-            <CardBody className="space-y-5">
-              <div className="space-y-1 border-b border-border pb-4">
-                <span className="font-mono text-xs text-muted-text">Newsreader — Headings</span>
-                <p className="font-serif text-3xl leading-tight text-ink">
-                  Quiet precision for hand-led thought.
-                </p>
-              </div>
-              <div className="space-y-1 border-b border-border pb-4">
-                <span className="font-mono text-xs text-muted-text">Instrument Sans — Interface</span>
-                <p className="font-sans text-sm leading-relaxed text-ink">
-                  Clean, legible controls tuned for sustained writing and diagramming sessions.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <span className="font-mono text-xs text-muted-text">JetBrains Mono — Readouts</span>
-                <p className="font-mono text-sm text-ink">
-                  pinch_ratio=0.28 · state=HOVER · 30.0 Hz
-                </p>
-              </div>
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <div className="space-y-1">
-                <h2 className="font-serif text-2xl font-normal text-ink">Palette Tokens</h2>
-                <p className="text-xs text-muted-text">
-                  Default Tailwind colours are disabled to keep hues strictly editorial.
-                </p>
-              </div>
-            </CardHeader>
-            <CardBody>
-              <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {PALETTE_SWATCHES.map((swatch) => (
-                  <li
-                    key={swatch.hex}
-                    className="flex items-center gap-3 rounded-md border border-border bg-canvas px-3 py-2"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`size-7 shrink-0 rounded-sm border ${swatch.className}`}
-                    />
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-ink truncate">{swatch.name}</p>
-                      <p className="font-mono text-xs text-muted-text">{swatch.hex}</p>
-                      <p className="text-xs text-muted-text truncate">{swatch.role}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardBody>
-          </Card>
-        </section>
-
-        <section aria-labelledby="components-heading">
-          <Card>
-            <CardHeader>
-              <div className="space-y-1">
-                <h2 id="components-heading" className="font-serif text-2xl font-normal text-ink">
-                  Base Components
-                </h2>
-                <p className="text-xs text-muted-text">
-                  Keyboard-accessible primitives with visible primary focus outlines and icon+text status.
-                </p>
-              </div>
-            </CardHeader>
-            <CardBody className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              <div className="space-y-4">
-                <Input
-                  id="specimen-input"
-                  label="Interactive input validation"
-                  placeholder="Type at least 3 characters..."
-                  value={sampleInput}
-                  onChange={(event) => {
-                    setSampleInput(event.target.value);
-                  }}
-                  error={inputError}
-                  hint={
-                    sampleInput.trim().length >= 3
-                      ? 'Input meets the minimum length check.'
-                      : 'Demonstrates label, hint, focus ring, and inline error state.'
-                  }
-                />
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone="neutral">Neutral</Badge>
-                  <Badge tone="primary">Primary</Badge>
-                  <Badge tone="highlight">Highlight</Badge>
-                  <Badge tone="error">Error</Badge>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <StatusIndicator status="online" label="Online" />
-                  <StatusIndicator status="loading" label="Loading" />
-                  <StatusIndicator status="pending" label="Not loaded" />
-                  <StatusIndicator status="offline" label="Offline" />
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <EmptyState
-                  title="No saved sessions yet"
-                  description="Empty states remain honest until Phase 4 adds local IndexedDB drawing storage."
-                />
-                <InlineAlert tone="info" title="Privacy boundary">
-                  Webcam frames never leave the browser and are never stored. Future recognition
-                  endpoints will receive only rendered stroke data on explicit user action.
-                </InlineAlert>
-              </div>
-            </CardBody>
-          </Card>
-        </section>
-      </main>
-    </div>
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   );
 }
