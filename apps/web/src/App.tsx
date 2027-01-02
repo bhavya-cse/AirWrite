@@ -6,6 +6,7 @@ import { LandingPage } from './pages/LandingPage';
 import { ModulePreviewPage } from './pages/ModulePreviewPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { StudioPage } from './pages/StudioPage';
 
 export function App() {
   return (
@@ -17,25 +18,7 @@ export function App() {
         <Route path="/app" element={<AppShell />}>
           <Route index element={<DashboardPage />} />
 
-          <Route
-            path="studio"
-            element={
-              <ModulePreviewPage
-                routePath="/app/studio"
-                title="AirWrite Studio"
-                phase="Phases 3–4"
-                summary="Real-time webcam hand tracking and an offline-first vector drawing canvas with mouse, touch, and pen fallback."
-                deliverables={[
-                  'MediaPipe HandLandmarker running in a Web Worker with GPU/CPU fallback (Phase 3).',
-                  'Camera lifecycle handling: denial, missing device, busy device, unplug recovery, and tab pause (Phase 3).',
-                  'Aspect-corrected coordinate mapping, active region, One Euro filter, and live debug overlay (Phase 3).',
-                  'Pinch state machine with hysteresis, calibration flow, and 150 ms hand-loss gap tolerance (Phase 4).',
-                  'Vector stroke engine, brush/eraser tools, undo/redo, PNG/SVG/JSON export, and IndexedDB autosave (Phase 4).',
-                ]}
-                boundaryNote="Webcam frames stay inside the browser and are never transmitted or stored. Drawing will work even when the FastAPI backend is offline."
-              />
-            }
-          />
+          <Route path="studio" element={<StudioPage />} />
 
           <Route
             path="recognize"
